@@ -115,17 +115,46 @@ export function HomeDeliverySection() {
     <section id="home-delivery" className="bg-white py-4 sm:py-5 lg:py-6">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="relative overflow-hidden rounded-[28px] border border-[#D4E8F2] bg-[#EAF7FC] shadow-[0_14px_40px_rgba(7,139,197,0.12)]">
-          {/* Background Layer: Rider positioned cleanly in the center-left open zone */}
+          {/* Background Layer: Rider shifted left into open center zone, cleanly clear of Card 01 */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <img
               src={DELIVERY_RIDER_BG}
               alt=""
-              className="h-full w-full object-cover object-[75%_45%] lg:w-[66%] lg:object-[88%_48%]"
+              className="h-full w-full object-cover object-[75%_48%] lg:w-[56%] lg:object-[95%_48%]"
             />
             {/* Soft left readability gradient only behind the text */}
-            <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#EAF7FC] via-[#EAF7FC]/90 via-[38%] to-transparent lg:w-[46%] lg:via-[58%]" />
-            {/* Curved frosted panel on the right behind the 3 step cards */}
-            <div className="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[50%] lg:rounded-l-[140px] lg:border-l-[3px] lg:border-[#078BC5]/30 lg:bg-gradient-to-br lg:from-[#F2FAFE]/95 lg:via-[#EAF7FC]/95 lg:to-[#DDF1FB]/95 lg:backdrop-blur-md lg:shadow-[-12px_0_32px_rgba(21,51,74,0.08)]" />
+            <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#EAF7FC] via-[#EAF7FC]/92 via-[32%] to-transparent lg:w-[38%] lg:via-[58%]" />
+
+            {/* Clean SVG Curved Frosted Panel on the right framing all 3 cards */}
+            <svg
+              viewBox="0 0 600 320"
+              preserveAspectRatio="none"
+              className="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[54%]"
+            >
+              <defs>
+                <linearGradient id="hd-panel-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#F4FAFE" stopOpacity="0.97" />
+                  <stop offset="55%" stopColor="#EAF7FC" stopOpacity="0.97" />
+                  <stop offset="100%" stopColor="#DCF0FA" stopOpacity="0.98" />
+                </linearGradient>
+                <linearGradient id="hd-curve-stroke" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#2DD4BF" />
+                  <stop offset="50%" stopColor="#078BC5" />
+                  <stop offset="100%" stopColor="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M48 0 C10 95 10 225 48 320 L600 320 L600 0 Z"
+                fill="url(#hd-panel-bg)"
+              />
+              <path
+                d="M48 0 C10 95 10 225 48 320"
+                fill="none"
+                stroke="url(#hd-curve-stroke)"
+                strokeOpacity="0.45"
+                strokeWidth="3.5"
+              />
+            </svg>
           </div>
 
           {/* Foreground Layout */}

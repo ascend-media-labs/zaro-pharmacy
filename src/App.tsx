@@ -18,6 +18,7 @@ import { StoresSection } from './components/StoresSection';
 import { CompanyDetailsSection } from './components/CompanyDetailsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { FloatingActions } from './components/FloatingActions';
 import { DetailModal } from './components/DetailModal';
 import { SafeImage } from './components/SafeImage';
 
@@ -236,6 +237,8 @@ export default function App() {
           onNavigate={handleNavigate}
           onOpenLegal={(doc) => setModal({ type: 'legal', data: doc })}
         />
+
+        <FloatingActions />
 
         {renderModal()}
       </div>
