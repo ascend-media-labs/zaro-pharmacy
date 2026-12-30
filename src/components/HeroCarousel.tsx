@@ -176,20 +176,22 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                   <span>Your Health Partner</span>
                 </div>
 
-                <h1 className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-white">
+                <h1 className="text-[clamp(1.85rem,3.6vw,3.35rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-white drop-shadow-[0_3px_12px_rgba(7,22,36,0.92)]">
                   {current.headline.includes('Close to home.') ? (
                     <>
                       <span className="block">
                         {current.headline.replace(' Close to home.', '')}
                       </span>
-                      <span className="mt-1 block text-[#7DD3FC]">Close to home.</span>
+                      <span className="mt-1 block text-[#7DD3FC] drop-shadow-[0_3px_12px_rgba(7,22,36,0.95)]">
+                        Close to home.
+                      </span>
                     </>
                   ) : (
                     current.headline
                   )}
                 </h1>
 
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#EAF7FC]/95 sm:mt-4 sm:text-base lg:text-[17px]">
+                <p className="mt-3 max-w-xl text-sm font-semibold leading-relaxed text-white drop-shadow-[0_2px_8px_rgba(7,22,36,0.95)] sm:mt-4 sm:text-base lg:text-[17px]">
                   {current.description}
                 </p>
               </motion.div>
