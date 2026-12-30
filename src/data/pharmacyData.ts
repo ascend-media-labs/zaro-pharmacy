@@ -96,7 +96,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headline: 'Quality medicines. Honest prices. Close to home.',
     description:
       'Zaro Pharmcy is a retail generic pharmacy chain serving families across Andhra Pradesh. Visit a store, or order by phone or WhatsApp and get home delivery anywhere in Andhra Pradesh.',
-    imagePosition: 'center center',
+    imagePosition: 'center 8%',
   },
   {
     id: 'modern-pharmacy',
@@ -106,7 +106,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     headline: 'Quality medicines. Honest prices. Close to home.',
     description:
       'Zaro Pharmcy is a retail generic pharmacy chain serving families across Andhra Pradesh. Visit a store, or order by phone or WhatsApp and get home delivery anywhere in Andhra Pradesh.',
-    imagePosition: 'center center',
+    imagePosition: 'center 8%',
   },
   {
     id: 'pharmacist-support',

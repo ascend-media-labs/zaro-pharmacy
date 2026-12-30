@@ -52,7 +52,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
       onBlurCapture={() => setPaused(false)}
       className="relative w-full overflow-hidden bg-[#15334A]"
     >
-      <div className="relative flex h-[calc(100svh-72px)] min-h-[360px] max-h-[540px] w-full flex-col justify-center overflow-hidden lg:h-[calc(100svh-80px)] lg:min-h-[420px] lg:max-h-[580px]">
+      <div className="relative flex h-[calc(100svh-72px)] min-h-[360px] max-h-[480px] w-full flex-col justify-center overflow-hidden lg:h-[calc(100svh-80px)] lg:min-h-[400px] lg:max-h-[520px]">
         {/* Background photography with smooth circular mask reveal transition */}
         <AnimatePresence initial={false} mode="sync">
           <motion.div
@@ -92,11 +92,11 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
         {/* Measured Navy / Zaro scrim for WCAG AA text legibility (z-10 stays above z-[2] photo) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F293D]/92 via-[#15334A]/70 via-[48%] to-[#15334A]/20"
+          className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F293D]/80 via-[#15334A]/54 via-[42%] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F293D]/65 via-transparent to-transparent"
+          className="absolute inset-0 z-10 bg-gradient-to-t from-[#0F293D]/50 via-transparent to-transparent"
         />
 
         {/* Bottom-Left Subtle Curved Teal Accent */}
@@ -114,24 +114,24 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 right-0 z-10 hidden overflow-hidden lg:block"
         >
-          <svg viewBox="0 0 420 170" className="h-36 w-[360px] xl:h-40 xl:w-[420px]">
+          <svg viewBox="0 0 420 150" className="h-28 w-[320px] xl:h-32 xl:w-[360px]">
             <defs>
-              <linearGradient id="hero-wave-teal" x1="20" y1="170" x2="420" y2="10" gradientUnits="userSpaceOnUse">
+              <linearGradient id="hero-wave-teal" x1="20" y1="150" x2="420" y2="25" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#078BC5" />
                 <stop offset="55%" stopColor="#0D9488" />
                 <stop offset="100%" stopColor="#2DD4BF" />
               </linearGradient>
             </defs>
             {/* Outer sweeping teal curve */}
-            <path d="M10 170 C150 150 265 75 420 14 L420 170 Z" fill="url(#hero-wave-teal)" />
+            <path d="M10 150 C145 138 270 85 420 28 L420 150 Z" fill="url(#hero-wave-teal)" />
             {/* Inner crisp white curve */}
-            <path d="M55 170 C180 152 285 90 420 38 L420 170 Z" fill="#FFFFFF" />
-            {/* Hollow medical plus outline */}
+            <path d="M55 150 C180 140 290 96 420 48 L420 150 Z" fill="#FFFFFF" />
+            {/* Hollow medical plus outline — positioned cleanly clear of the leaves */}
             <path
-              d="M352 84 H366 V70 H378 V84 H392 V96 H378 V110 H366 V96 H352 Z"
+              d="M276 106 H288 V94 H298 V106 H310 V116 H298 V128 H288 V116 H276 Z"
               fill="#F0F9FF"
               stroke="#BAE6FD"
-              strokeWidth="2.4"
+              strokeWidth="2.2"
               strokeLinejoin="round"
             />
           </svg>
@@ -151,7 +151,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               ease: 'easeInOut',
             }}
             style={{ transformOrigin: 'bottom right' }}
-            className="pointer-events-none absolute -bottom-2 -right-1 h-20 w-20 object-contain opacity-90 blur-[1.4px] drop-shadow-[0_6px_14px_rgba(21,51,74,0.14)] xl:h-24 xl:w-24"
+            className="pointer-events-none absolute -bottom-1 right-1 h-18 w-18 object-contain opacity-90 blur-[1.2px] drop-shadow-[0_6px_14px_rgba(21,51,74,0.14)] xl:h-20 xl:w-20"
           />
         </div>
 

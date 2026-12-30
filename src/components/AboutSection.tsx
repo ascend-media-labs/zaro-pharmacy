@@ -56,7 +56,7 @@ export function AboutSection() {
             transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-between rounded-2xl border border-[#D4E8F2]/80 bg-[#EAF7FC]/20 p-4 sm:p-5 lg:col-span-8"
           >
-            <div className="space-y-2 text-[13px] leading-snug text-[#466278] sm:text-[13.5px]">
+            <div className="space-y-2.5 text-sm font-medium leading-relaxed text-[#15334A]/90 sm:text-[15.5px]">
               <p>
                 For many families, medicines are a monthly expense that never stops. Generic medicines ease that burden. They contain the same active ingredients as their branded equivalents, usually at a much lower price. Our job is to make them easy to find, easy to understand and easy to trust.
               </p>
@@ -67,19 +67,19 @@ export function AboutSection() {
 
             {/* How we work towards it */}
             <div className="mt-3.5 border-t border-[#D4E8F2] pt-3">
-              <h3 className="text-xs font-bold uppercase tracking-[0.08em] text-[#078BC5]">
+              <h3 className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-[#078BC5]">
                 How we work towards it
               </h3>
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {HOW_WE_WORK.map((step, idx) => (
                   <div
                     key={step}
-                    className="flex items-start gap-2 rounded-xl border border-[#D4E8F2] bg-white p-2.5 shadow-[0_2px_8px_rgba(21,51,74,0.03)]"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#D4E8F2] bg-white p-3 shadow-[0_2px_8px_rgba(21,51,74,0.03)]"
                   >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-b from-[#0A98D6] to-[#078BC5] text-[10px] font-bold tabular-nums text-white shadow-sm">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-gradient-to-b from-[#0A98D6] to-[#078BC5] text-[11px] font-bold tabular-nums text-white shadow-sm">
                       {idx + 1}
                     </span>
-                    <p className="text-[12px] font-semibold leading-snug text-[#15334A]">
+                    <p className="text-[13px] font-semibold leading-snug text-[#15334A] sm:text-[13.5px]">
                       {step}
                     </p>
                   </div>
@@ -99,7 +99,7 @@ export function AboutSection() {
               <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#078BC5]">
                 Our Vision
               </p>
-              <p className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[#15334A]">
+              <p className="mt-0.5 text-[13.5px] font-semibold leading-relaxed text-[#15334A] sm:text-sm">
                 {VISION_MISSION.vision}
               </p>
             </div>
@@ -113,7 +113,7 @@ export function AboutSection() {
               <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#078BC5]">
                 Our Mission
               </p>
-              <p className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[#15334A]">
+              <p className="mt-0.5 text-[13.5px] font-semibold leading-relaxed text-[#15334A] sm:text-sm">
                 {VISION_MISSION.mission}
               </p>
             </div>

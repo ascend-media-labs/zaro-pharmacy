@@ -44,7 +44,7 @@ const PRODUCT_ICONS: Record<
 
 const PRODUCT_IMAGES: Record<string, { src: string; pos?: string }> = {
   medicines: {
-    src: '/src/assets/images/navbar_capsules_bg_1798606665642.jpg',
+    src: '/src/assets/images/prod_medicines.jpg',
     pos: 'center center',
   },
   vaccines: {
