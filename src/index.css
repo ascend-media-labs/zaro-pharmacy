@@ -34,3 +34,16 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes zaro-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-zaro-marquee {
+  animation: zaro-marquee 32s linear infinite;
+}

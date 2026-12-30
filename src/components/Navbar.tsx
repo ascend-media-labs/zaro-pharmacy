@@ -13,9 +13,9 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'advisory', label: 'Advisory', href: '#advisory' },
-  { id: 'speaking', label: 'Speaking', href: '#speaking' },
-  { id: 'the-edit', label: 'The Edit', href: '#the-edit' },
+  { id: 'home-delivery', label: 'Home Delivery', href: '#home-delivery' },
+  { id: 'products', label: 'Our Products', href: '#products' },
+  { id: 'stores', label: 'Our Stores', href: '#stores' },
   { id: 'contact', label: "Let's Talk", href: '#contact', isCta: true },
 ];
 
@@ -61,10 +61,6 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
     setMobileOpen(false);
     setEditMenuOpen(false);
     onNavigate(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   };
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
@@ -74,12 +70,12 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full px-3 py-2 transition-colors duration-200 sm:px-5 lg:px-6 ${
+      className={`sticky top-0 z-40 w-full px-3 py-2 transition-colors duration-200 sm:px-5 lg:px-8 xl:px-10 ${
         scrolled ? 'bg-white/85 backdrop-blur-md' : 'bg-[#EAF7FC]/65'
       }`}
     >
       {/* Floating Rounded Glassmorphic Navbar Pill with 4K Capsules Backdrop */}
-      <div className="relative mx-auto flex h-[56px] max-w-[1360px] items-center justify-between gap-4 rounded-full border border-white/90 px-4 shadow-[0_8px_28px_rgba(7,139,197,0.16)] sm:h-[60px] sm:gap-6 sm:px-6 lg:h-[64px] lg:pl-7 lg:pr-3">
+      <div className="relative flex h-[56px] w-full items-center justify-between gap-4 rounded-full border border-white/90 px-4 shadow-[0_8px_28px_rgba(7,139,197,0.16)] sm:h-[60px] sm:gap-6 sm:px-6 lg:h-[64px] lg:pl-7 lg:pr-3">
         {/* Background 4K Capsules Image Layer */}
         <div
           aria-hidden="true"
@@ -255,7 +251,7 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0, height: 'auto' }}
             exit={{ opacity: 0, y: -6, height: 0 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-2 max-w-[1360px] overflow-hidden rounded-2xl border border-[#D4E8F2] bg-white shadow-[0_14px_34px_rgba(21,51,74,0.12)] lg:hidden"
+            className="mt-2 w-full overflow-hidden rounded-2xl border border-[#D4E8F2] bg-white shadow-[0_14px_34px_rgba(21,51,74,0.12)] lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1 p-3 sm:p-4">
               {NAV_ITEMS.map((item) => {

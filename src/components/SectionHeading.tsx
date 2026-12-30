@@ -32,16 +32,16 @@ export function SectionHeading({ eyebrow, title, subtitle, note }: SectionHeadin
         </span>
       </div>
 
-      <h2 className="mt-2.5 text-[clamp(1.2rem,2.3vw,2.15rem)] font-extrabold leading-tight tracking-[-0.02em] text-[#15334A] md:whitespace-nowrap">
+      <h2 className="mt-2.5 text-[clamp(1.2rem,2.2vw,2.15rem)] font-extrabold leading-tight tracking-[-0.02em] text-[#15334A] lg:whitespace-nowrap">
         {title}
       </h2>
 
-      <p className="mt-1.5 text-[clamp(0.8rem,1.05vw,0.95rem)] leading-relaxed text-[#466278] md:whitespace-nowrap">
+      <p className="mt-1.5 text-[clamp(0.8rem,1.02vw,0.95rem)] leading-relaxed text-[#466278] lg:whitespace-nowrap">
         {subtitle}
       </p>
 
       {note && (
-        <p className="mt-1 text-xs leading-relaxed text-[#466278]/85 md:whitespace-nowrap">
+        <p className="mt-1 text-xs leading-relaxed text-[#466278]/85 lg:whitespace-nowrap">
           {note}
         </p>
       )}

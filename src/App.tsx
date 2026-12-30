@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
@@ -11,13 +11,11 @@ import {
 import { Navbar } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
 import { AboutSection } from './components/AboutSection';
-import { AdvisorySection } from './components/AdvisorySection';
-import { SpeakingSection } from './components/SpeakingSection';
-import { TheEditSection } from './components/TheEditSection';
-import { ProductsSection } from './components/ProductsSection';
 import { WhyChooseSection } from './components/WhyChooseSection';
 import { HomeDeliverySection } from './components/HomeDeliverySection';
+import { ProductsSection } from './components/ProductsSection';
 import { StoresSection } from './components/StoresSection';
+import { CompanyDetailsSection } from './components/CompanyDetailsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { DetailModal } from './components/DetailModal';
@@ -31,33 +29,14 @@ type ActiveModal =
   | { type: 'legal'; data: 'privacy' | 'terms' }
   | null;
 
-const SECTION_IDS = ['home', 'about', 'advisory', 'speaking', 'the-edit', 'stores', 'contact'];
-
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [modal, setModal] = useState<ActiveModal>(null);
 
-  useEffect(() => {
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const handleNavigate = (id: string) => {
+    setActiveSection(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const renderModal = () => {
     if (!modal) return null;
@@ -209,24 +188,52 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#15334A]">
-        <Navbar activeSection={activeSection} onNavigate={setActiveSection} />
+      <div className="flex min-h-screen flex-col bg-white text-[#15334A]">
+        <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
 
-        <main>
-          <HeroCarousel onNavigate={setActiveSection} />
-          <AboutSection />
-          <AdvisorySection onSelectAdvisory={(data) => setModal({ type: 'advisory', data })} />
-          <SpeakingSection onSelectTopic={(data) => setModal({ type: 'topic', data })} />
-          <TheEditSection onSelectArticle={(data) => setModal({ type: 'article', data })} />
-          <ProductsSection onSelectProduct={(data) => setModal({ type: 'product', data })} />
-          <WhyChooseSection />
-          <HomeDeliverySection />
-          <StoresSection />
-          <ContactSection />
+        <main className="flex-1">
+          {activeSection === 'home' && (
+            <>
+              <HeroCarousel onNavigate={handleNavigate} />
+              <AboutSection />
+              <WhyChooseSection />
+              <HomeDeliverySection />
+              <ProductsSection onSelectProduct={(data) => setModal({ type: 'product', data })} />
+              <StoresSection />
+              <CompanyDetailsSection />
+              <ContactSection />
+            </>
+          )}
+          {activeSection === 'about' && (
+            <>
+              <AboutSection />
+              <WhyChooseSection />
+            </>
+          )}
+          {activeSection === 'home-delivery' && (
+            <>
+              <HomeDeliverySection />
+              <StoresSection />
+            </>
+          )}
+          {activeSection === 'products' && (
+            <>
+              <ProductsSection onSelectProduct={(data) => setModal({ type: 'product', data })} />
+              <HomeDeliverySection />
+            </>
+          )}
+          {activeSection === 'stores' && (
+            <>
+              <StoresSection />
+              <CompanyDetailsSection />
+            </>
+          )}
+          {activeSection === 'company-details' && <CompanyDetailsSection />}
+          {activeSection === 'contact' && <ContactSection />}
         </main>
 
         <Footer
-          onNavigate={setActiveSection}
+          onNavigate={handleNavigate}
           onOpenLegal={(doc) => setModal({ type: 'legal', data: doc })}
         />
 

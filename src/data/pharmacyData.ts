@@ -793,6 +793,11 @@ export const COMPANY_INFO = {
   principalAddress:
     '2nd Floor, Building No. 2, 4-11, Tamaram Village, Makavarapalem, Anakapalli District, Andhra Pradesh – 531113',
   email: 'zaropharmcy@gmail.com',
+  workingHours: '8:30 AM to 10:00 PM',
+  partners: [
+    { name: 'B. Sriramulu (Ramesh)', phone: '9885 337 337' },
+    { name: 'B.V Brunda', phone: '76589 54123' },
+  ],
   footerNote:
     'The information on this website is for general awareness and does not replace medical advice. Please consult your doctor before starting, stopping or changing any medicine. Prescription medicines are sold only against a valid prescription, including for home delivery. Zaro Pharmcy does not sell medicines online; all orders are handled by our stores.',
 };
