@@ -89,6 +89,16 @@ export interface LegalDocument {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'zaro-storefront',
+    image: '/src/assets/images/hero_zaro_storefront.jpg',
+    alt: 'Zaro Pharmcy retail generic pharmacy storefront in Andhra Pradesh',
+    kicker: 'Retail Generic Pharmacy Chain · Andhra Pradesh',
+    headline: 'Quality medicines. Honest prices. Close to home.',
+    description:
+      'Zaro Pharmcy is a retail generic pharmacy chain serving families across Andhra Pradesh. Visit a store, or order by phone or WhatsApp and get home delivery anywhere in Andhra Pradesh.',
+    imagePosition: 'center center',
+  },
+  {
     id: 'modern-pharmacy',
     image: '/src/assets/images/hero_pharmacy_interior_1798605637460.jpg',
     alt: 'Bright modern Zaro Pharmcy interior with organized healthcare shelves and customer service counter',
