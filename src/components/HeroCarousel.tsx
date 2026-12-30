@@ -109,7 +109,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
           <path d="M0 52 Q60 68 115 90 L0 90 Z" fill="#2DD4BF" fillOpacity="0.35" />
         </svg>
 
-        {/* Bottom-Right Curved Teal & White Wave + Hollow Plus + Blurred Foreground Leaves */}
+        {/* Bottom-Right Curved Teal & White Wave + Hollow Plus + Realistic Animated Leaves */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-0 right-0 z-10 hidden overflow-hidden lg:block"
@@ -121,9 +121,6 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
                 <stop offset="55%" stopColor="#0D9488" />
                 <stop offset="100%" stopColor="#2DD4BF" />
               </linearGradient>
-              <filter id="hero-leaf-blur" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="2.8" />
-              </filter>
             </defs>
             {/* Outer sweeping teal curve */}
             <path d="M10 170 C150 150 265 75 420 14 L420 170 Z" fill="url(#hero-wave-teal)" />
@@ -131,20 +128,31 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
             <path d="M55 170 C180 152 285 90 420 38 L420 170 Z" fill="#FFFFFF" />
             {/* Hollow medical plus outline */}
             <path
-              d="M352 92 H366 V78 H378 V92 H392 V104 H378 V118 H366 V104 H352 Z"
+              d="M352 84 H366 V70 H378 V84 H392 V96 H378 V110 H366 V96 H352 Z"
               fill="#F0F9FF"
               stroke="#BAE6FD"
               strokeWidth="2.4"
               strokeLinejoin="round"
             />
-            {/* Foreground blurred green leaves in bottom-right corner */}
-            <g filter="url(#hero-leaf-blur)" opacity="0.92">
-              <path d="M315 170 C325 142 355 130 380 145 C365 162 340 170 315 170 Z" fill="#16A34A" />
-              <path d="M348 170 C358 135 395 118 422 135 C405 158 378 170 348 170 Z" fill="#22C55E" />
-              <path d="M380 170 C392 145 415 140 425 152 L425 170 Z" fill="#15803D" />
-              <path d="M290 170 C302 152 325 148 340 160 C325 168 308 170 290 170 Z" fill="#4ADE80" />
-            </g>
           </svg>
+
+          {/* Realistic Transparent PNG Botanical Leaves with gentle breeze sway */}
+          <motion.img
+            src="/src/assets/images/hero_leaves.png"
+            alt=""
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : { rotate: [0, 2.5, -1.5, 0], y: [0, -2, 1, 0] }
+            }
+            transition={{
+              duration: 5.5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            style={{ transformOrigin: 'bottom right' }}
+            className="pointer-events-none absolute -bottom-2 -right-1 h-20 w-20 object-contain opacity-90 blur-[1.4px] drop-shadow-[0_6px_14px_rgba(21,51,74,0.14)] xl:h-24 xl:w-24"
+          />
         </div>
 
         {/* Foreground Content */}
