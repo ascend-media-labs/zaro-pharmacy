@@ -8,6 +8,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { COMPANY_INFO, STORES } from '../data/pharmacyData';
+import { SafeImage } from './SafeImage';
 import { SectionHeading } from './SectionHeading';
 
 export function StoresSection() {
@@ -49,8 +50,23 @@ export function StoresSection() {
               {/* Top Gradient Accent Bar */}
               <div className="h-1 w-full bg-gradient-to-r from-[#0A98D6] via-[#078BC5] to-[#2DD4BF]" />
 
+              {store.image && (
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAF7FC]">
+                  <SafeImage
+                    src={store.image}
+                    alt={`${store.name} storefront`}
+                    fallbackLabel={store.name}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15334A]/35 via-transparent to-transparent"
+                  />
+                </div>
+              )}
+
               <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
+                <div className="flex flex-1 flex-col">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF7FC] px-2.5 py-1 text-[11px] font-bold tabular-nums text-[#078BC5]">
                       <MapPin className="h-3 w-3" aria-hidden="true" />
@@ -66,28 +82,28 @@ export function StoresSection() {
                     {store.name}
                   </h3>
 
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#466278]">
+                  <p className="mt-1.5 min-h-[42px] text-[13px] leading-relaxed text-[#466278]">
                     {store.address}
                   </p>
 
-                  {/* Structured Contact Box */}
-                  <div className="mt-3.5 space-y-1.5 rounded-xl border border-[#D4E8F2]/70 bg-[#EAF7FC]/45 p-3">
-                    <a
-                      href={`tel:+91${store.phone.replace(/\s+/g, '')}`}
-                      className="flex items-center gap-2 text-xs font-bold tabular-nums text-[#15334A] transition-colors hover:text-[#078BC5]"
-                    >
-                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#078BC5]" aria-hidden="true" />
-                      {store.phone}
-                    </a>
-                    {store.email && (
+                  {/* Uniform-height Structured Contact Box */}
+                  <div className="mt-auto pt-3.5">
+                    <div className="flex min-h-[68px] flex-col justify-center space-y-1.5 rounded-xl border border-[#D4E8F2]/70 bg-[#EAF7FC]/45 p-3">
                       <a
-                        href={`mailto:${store.email}`}
+                        href={`tel:+91${store.phone.replace(/\s+/g, '')}`}
+                        className="flex items-center gap-2 text-xs font-bold tabular-nums text-[#15334A] transition-colors hover:text-[#078BC5]"
+                      >
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-[#078BC5]" aria-hidden="true" />
+                        {store.phone}
+                      </a>
+                      <a
+                        href={`mailto:${store.email ?? COMPANY_INFO.email}`}
                         className="flex items-center gap-2 text-xs font-medium text-[#466278] transition-colors hover:text-[#078BC5]"
                       >
                         <Mail className="h-3.5 w-3.5 shrink-0 text-[#078BC5]" aria-hidden="true" />
-                        <span className="truncate">{store.email}</span>
+                        <span className="truncate">{store.email ?? COMPANY_INFO.email}</span>
                       </a>
-                    )}
+                    </div>
                   </div>
                 </div>
 

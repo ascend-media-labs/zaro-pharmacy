@@ -725,6 +725,7 @@ export interface StoreLocation {
   address: string;
   phone: string;
   email?: string;
+  image?: string;
   mapUrl: string;
   form20Licence: string;
   form21Licence: string;
@@ -739,6 +740,7 @@ export const STORES: StoreLocation[] = [
       'D.No. 13-1480/1A, BC Colony, opp. Apollo Pharmacy, Arilova, Visakhapatnam – 530040',
     phone: '96181 34566',
     email: 'zaropharmcy@gmail.com',
+    image: '/src/assets/images/store_arilova.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Arilova&query_place_id=ChIJOyytb0ldOToR8YgQJ6PdiNg',
     form20Licence: 'RLF20AP2026004433',
@@ -752,6 +754,7 @@ export const STORES: StoreLocation[] = [
       'Shop No. 1, D.No. 4-221, opp. Kondalamma Temple, Pasarlapudi, Mamidikuduru Mandal – 533247',
     phone: '96184 34566',
     email: 'zaropasarlapudi@gmail.com',
+    image: '/src/assets/images/store_pasarlapudi.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Pasarlapudi&query_place_id=ChIJf90posvnNzoRw4TiLcgGzY0',
     form20Licence: 'RLF20AP2026004492',
@@ -764,6 +767,7 @@ export const STORES: StoreLocation[] = [
     address: 'Shop No. 3, D.No. 8-23, Main Road, near Fire Station, Kothapeta – 533223',
     phone: '96187 34566',
     email: 'zarokothapeta@gmail.com',
+    image: '/src/assets/images/store_kothapeta.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Kothapeta&query_place_id=ChIJ03BBYmfrNzoRDBtXiRc8jDo',
     form20Licence: 'RLF20AP2026004493',
@@ -777,6 +781,7 @@ export const STORES: StoreLocation[] = [
       'Shop No. 1, D.No. 3-4-92/3, College Road, near Aditya Junior College, Amalapuram – 533201',
     phone: '96185 34566',
     email: 'zaroamp1@gmail.com',
+    image: '/src/assets/images/store_amalapuram_college.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Amalapuram&query_place_id=ChIJVfrPN1vvNzoRgSEPC1FZ26M',
     form20Licence: 'RLF20AP2026005297',
@@ -789,6 +794,7 @@ export const STORES: StoreLocation[] = [
     address: 'D.No. 1-4-11, KNF Road, near ICICI Bank, Amalapuram – 533201',
     phone: '96186 34566',
     email: 'zaroamp2@gmail.com',
+    image: '/src/assets/images/store_amalapuram_main.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Amalapuram&query_place_id=ChIJmYkZ_ZPvNzoRCg96Fim0Lx0',
     form20Licence: 'RLF20AP2026005295',
@@ -801,6 +807,7 @@ export const STORES: StoreLocation[] = [
     address:
       'D.No. 10-154/1, opp. State Bank of India, beside Saranya Hospital, Mummidivaram – 533216',
     phone: '96188 34566',
+    image: '/src/assets/images/store_mummidivaram.webp',
     mapUrl:
       'https://www.google.com/maps/search/?api=1&query=Zaro+Pharmcy+Mummidivaram&query_place_id=ChIJX_qBn5HxNzoRog5fefHie1g',
     form20Licence: 'RLF20AP2026009412',
