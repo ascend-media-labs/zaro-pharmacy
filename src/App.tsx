@@ -55,6 +55,12 @@ function getInitialView(): string {
   return VALID_VIEWS.has(hash) ? hash : 'home';
 }
 
+function getUrlForView(view: string): string {
+  return view === 'home'
+    ? `${window.location.pathname}${window.location.search}`
+    : `#${view}`;
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>(getInitialView);
   const [modal, setModal] = useState<ActiveModal>(null);
@@ -65,12 +71,12 @@ export default function App() {
   }, [activeSection]);
 
   useEffect(() => {
-    // Ensure initial history entry has state
-    if (!window.history.state?.view) {
+    // Ensure initial history entry has state without appending #home to the root domain
+    if (!window.history.state?.view || window.location.hash === '#home') {
       window.history.replaceState(
         { view: activeSection, scrollY: window.scrollY },
         '',
-        window.location.hash || `#${activeSection}`,
+        getUrlForView(activeSection),
       );
     }
 
@@ -105,13 +111,15 @@ export default function App() {
     window.history.replaceState(
       { view: activeSection, scrollY: currentY },
       '',
-      window.location.hash || `#${activeSection}`,
+      getUrlForView(activeSection),
     );
 
     setActiveSection(target);
-    const nextHash = `#${target}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState({ view: target, scrollY: 0 }, '', nextHash);
+    const nextUrl = getUrlForView(target);
+    const currentUrl =
+      window.location.hash || `${window.location.pathname}${window.location.search}`;
+    if (currentUrl !== nextUrl) {
+      window.history.pushState({ view: target, scrollY: 0 }, '', nextUrl);
     }
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
