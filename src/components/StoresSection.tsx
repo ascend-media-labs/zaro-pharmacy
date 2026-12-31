@@ -159,17 +159,23 @@ export function StoresSection() {
             </p>
           </div>
           <div className="relative z-10 grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:w-auto lg:min-w-[440px]">
-            {STORES.map((store) => (
-              <a
-                key={store.id}
-                href={`https://wa.me/91${store.phone.replace(/\s+/g, '')}?text=${encodeURIComponent(`Hello Zaro Pharmcy (${store.name}), I would like to ask about generic options for my prescription.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-white px-3.5 py-1.5 text-center text-xs font-bold text-[#15334A] whitespace-nowrap shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EAF7FC] hover:text-[#078BC5]"
-              >
-                {store.name.replace('Visakhapatnam – ', '')}
-              </a>
-            ))}
+            {STORES.map((store) => {
+              const shortLabel = store.name
+                .replace('Visakhapatnam – ', '')
+                .replace('College Road', 'College Rd')
+                .replace('Main Road', 'Main Rd');
+              return (
+                <a
+                  key={store.id}
+                  href={`https://wa.me/91${store.phone.replace(/\s+/g, '')}?text=${encodeURIComponent(`Hello Zaro Pharmcy (${store.name}), I would like to ask about generic options for my prescription.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-white px-2.5 py-1.5 text-center text-[11px] font-bold leading-tight text-[#15334A] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EAF7FC] hover:text-[#078BC5] sm:px-3.5 sm:text-xs"
+                >
+                  {shortLabel}
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

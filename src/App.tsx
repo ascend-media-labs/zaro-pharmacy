@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
@@ -58,34 +58,64 @@ function getInitialView(): string {
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>(getInitialView);
   const [modal, setModal] = useState<ActiveModal>(null);
+  const scrollMapRef = useRef<Record<string, number>>({});
 
   useEffect(() => {
     document.title = VIEW_TITLES[activeSection] ?? VIEW_TITLES.home;
   }, [activeSection]);
 
   useEffect(() => {
-    const syncFromHash = () => {
+    // Ensure initial history entry has state
+    if (!window.history.state?.view) {
+      window.history.replaceState(
+        { view: activeSection, scrollY: window.scrollY },
+        '',
+        window.location.hash || `#${activeSection}`,
+      );
+    }
+
+    const onPopState = (e: PopStateEvent) => {
       const hash = window.location.hash.replace(/^#/, '');
       const next = VALID_VIEWS.has(hash) ? hash : 'home';
+      const targetScroll =
+        typeof e.state?.scrollY === 'number'
+          ? e.state.scrollY
+          : (scrollMapRef.current[next] ?? 0);
+
       setActiveSection(next);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: targetScroll, behavior: 'auto' });
+        });
+      });
     };
-    window.addEventListener('hashchange', syncFromHash);
-    window.addEventListener('popstate', syncFromHash);
+
+    window.addEventListener('popstate', onPopState);
     return () => {
-      window.removeEventListener('hashchange', syncFromHash);
-      window.removeEventListener('popstate', syncFromHash);
+      window.removeEventListener('popstate', onPopState);
     };
   }, []);
 
   const handleNavigate = (id: string) => {
     const target = VALID_VIEWS.has(id) ? id : 'home';
+    const currentY = window.scrollY;
+
+    // Save current page's scroll position before leaving
+    scrollMapRef.current[activeSection] = currentY;
+    window.history.replaceState(
+      { view: activeSection, scrollY: currentY },
+      '',
+      window.location.hash || `#${activeSection}`,
+    );
+
     setActiveSection(target);
     const nextHash = `#${target}`;
     if (window.location.hash !== nextHash) {
-      window.history.pushState(null, '', nextHash);
+      window.history.pushState({ view: target, scrollY: 0 }, '', nextHash);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   };
 
   const renderModal = () => {
