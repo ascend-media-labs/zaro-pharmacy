@@ -55,10 +55,8 @@ function getInitialView(): string {
   return VALID_VIEWS.has(hash) ? hash : 'home';
 }
 
-function getUrlForView(view: string): string {
-  return view === 'home'
-    ? `${window.location.pathname}${window.location.search}`
-    : `#${view}`;
+function getCleanRootUrl(): string {
+  return `${window.location.pathname}${window.location.search}`;
 }
 
 export default function App() {
@@ -71,18 +69,24 @@ export default function App() {
   }, [activeSection]);
 
   useEffect(() => {
-    // Ensure initial history entry has state without appending #home to the root domain
-    if (!window.history.state?.view || window.location.hash === '#home') {
+    // Keep the address bar clean (domain only, no #hash) while preserving history state
+    const cleanUrl = getCleanRootUrl();
+    if (!window.history.state?.view || window.location.hash) {
       window.history.replaceState(
         { view: activeSection, scrollY: window.scrollY },
         '',
-        getUrlForView(activeSection),
+        cleanUrl,
       );
     }
 
     const onPopState = (e: PopStateEvent) => {
+      const stateView = typeof e.state?.view === 'string' ? e.state.view : '';
       const hash = window.location.hash.replace(/^#/, '');
-      const next = VALID_VIEWS.has(hash) ? hash : 'home';
+      const next = VALID_VIEWS.has(stateView)
+        ? stateView
+        : VALID_VIEWS.has(hash)
+          ? hash
+          : 'home';
       const targetScroll =
         typeof e.state?.scrollY === 'number'
           ? e.state.scrollY
@@ -105,21 +109,19 @@ export default function App() {
   const handleNavigate = (id: string) => {
     const target = VALID_VIEWS.has(id) ? id : 'home';
     const currentY = window.scrollY;
+    const cleanUrl = getCleanRootUrl();
 
     // Save current page's scroll position before leaving
     scrollMapRef.current[activeSection] = currentY;
     window.history.replaceState(
       { view: activeSection, scrollY: currentY },
       '',
-      getUrlForView(activeSection),
+      cleanUrl,
     );
 
     setActiveSection(target);
-    const nextUrl = getUrlForView(target);
-    const currentUrl =
-      window.location.hash || `${window.location.pathname}${window.location.search}`;
-    if (currentUrl !== nextUrl) {
-      window.history.pushState({ view: target, scrollY: 0 }, '', nextUrl);
+    if (target !== activeSection || window.location.hash) {
+      window.history.pushState({ view: target, scrollY: 0 }, '', cleanUrl);
     }
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
