@@ -44,39 +44,39 @@ const PRODUCT_ICONS: Record<
 
 const PRODUCT_IMAGES: Record<string, { src: string; pos?: string }> = {
   medicines: {
-    src: '/src/assets/images/prod_medicines.jpg',
+    src: '/src/assets/images/prod_medicines.webp',
     pos: 'center center',
   },
   vaccines: {
-    src: '/src/assets/images/prod_vaccines.jpg',
+    src: '/src/assets/images/prod_vaccines.webp',
     pos: 'center center',
   },
   'surgical-and-first-aid': {
-    src: '/src/assets/images/prod_surgical.jpg',
+    src: '/src/assets/images/prod_surgical.webp',
     pos: 'center center',
   },
   'health-devices': {
-    src: '/src/assets/images/speaking_health_awareness_1798605637580.jpg',
+    src: '/src/assets/images/speaking_health_awareness_1798605637580.webp',
     pos: 'center 30%',
   },
   'supports-and-home-care': {
-    src: '/src/assets/images/prod_supports.jpg',
+    src: '/src/assets/images/prod_supports.webp',
     pos: 'center center',
   },
   'healthy-food-and-nutrition': {
-    src: '/src/assets/images/editorial_preventive_care_1798605636594.jpg',
+    src: '/src/assets/images/editorial_preventive_care_1798605636594.webp',
     pos: 'center center',
   },
   'ayurvedic-products': {
-    src: '/src/assets/images/prod_ayurvedic.jpg',
+    src: '/src/assets/images/prod_ayurvedic.webp',
     pos: 'center center',
   },
   'mother-and-baby-care': {
-    src: '/src/assets/images/prod_baby_care.jpg',
+    src: '/src/assets/images/prod_baby_care.webp',
     pos: 'center center',
   },
   'personal-care-and-hygiene': {
-    src: '/src/assets/images/hero_wellness_essentials_1798605637187.jpg',
+    src: '/src/assets/images/hero_wellness_essentials_1798605637187.webp',
     pos: 'center center',
   },
 };

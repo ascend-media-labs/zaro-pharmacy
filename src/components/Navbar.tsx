@@ -19,7 +19,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: "Let's Talk", href: '#contact', isCta: true },
 ];
 
-const NAVBAR_BG_IMAGE = '/src/assets/images/navbar_capsules_bg_1798606665642.jpg';
+const NAVBAR_BG_IMAGE = '/src/assets/images/navbar_capsules_bg_1798606665642.webp';
 
 interface NavbarProps {
   activeSection: string;
@@ -96,11 +96,11 @@ export function Navbar({ activeSection, onNavigate }: NavbarProps) {
           href="#home"
           onClick={(e) => handleLinkClick(e, NAV_ITEMS[0])}
           className="relative z-10 flex shrink-0 items-center py-0.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5] focus-visible:ring-offset-2"
-          aria-label="Zaro Pharmacy – Your Health Partner Home"
+          aria-label="Zaro Pharmcy – Your Health Partner Home"
         >
           <img
             src="/assets/zaro-logo-transparent.png"
-            alt="Zaro Pharmacy – Your Health Partner"
+            alt="Zaro Pharmcy – Your Health Partner"
             className="h-8 w-auto object-contain sm:h-9 lg:h-[38px]"
           />
         </a>

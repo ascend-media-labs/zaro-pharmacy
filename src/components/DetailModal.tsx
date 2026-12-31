@@ -57,9 +57,9 @@ export function DetailModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-[720px] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#D4E8F2] px-6 py-5 sm:px-8">
+            <div className="flex items-start justify-between gap-4 border-b border-[#D4E8F2] px-6 py-4 sm:px-7">
               <div className="min-w-0">
                 {(kicker || meta) && (
                   <p className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#078BC5]">
@@ -85,9 +85,11 @@ export function DetailModal({
               </button>
             </div>
 
-            <div className="overflow-y-auto px-6 py-6 sm:px-8">{children}</div>
+            <div className="overflow-y-auto px-6 py-4 sm:px-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {children}
+            </div>
 
-            <div className="flex items-center justify-end border-t border-[#D4E8F2] bg-[#EAF7FC]/45 px-6 py-4 sm:px-8">
+            <div className="flex items-center justify-end border-t border-[#D4E8F2] bg-[#EAF7FC]/45 px-6 py-3 sm:px-7">
               <button
                 type="button"
                 onClick={onClose}

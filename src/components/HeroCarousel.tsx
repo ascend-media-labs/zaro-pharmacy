@@ -45,7 +45,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
   return (
     <section
       id="home"
-      aria-label="Zaro Pharmacy featured showcase"
+      aria-label="Zaro Pharmcy featured showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -82,17 +82,17 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
               src={current.image}
               alt={current.alt}
               loading="eager"
-              fallbackLabel="Zaro Pharmacy Healthcare Showcase"
+              fallbackLabel="Zaro Pharmcy Healthcare Showcase"
               className="h-full w-full object-cover"
               style={{ objectPosition: current.imagePosition ?? 'center center' }}
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Measured Navy / Zaro scrim for WCAG AA text legibility (z-10 stays above z-[2] photo) */}
+        {/* Measured Navy / Zaro scrim for WCAG AA text legibility (stronger on mobile for plain readability) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F293D]/80 via-[#15334A]/54 via-[42%] to-transparent"
+          className="absolute inset-0 z-10 bg-[#0F293D]/80 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#0F293D]/80 sm:via-[#15334A]/54 sm:via-[42%] sm:to-transparent"
         />
         <div
           aria-hidden="true"
@@ -138,7 +138,7 @@ export function HeroCarousel({ onNavigate }: HeroCarouselProps) {
 
           {/* Realistic Transparent PNG Botanical Leaves with gentle breeze sway */}
           <motion.img
-            src="/src/assets/images/hero_leaves.png"
+            src="/src/assets/images/hero_leaves.webp"
             alt=""
             animate={
               shouldReduceMotion

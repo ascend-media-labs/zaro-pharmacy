@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
@@ -30,12 +30,61 @@ type ActiveModal =
   | { type: 'legal'; data: 'privacy' | 'terms' }
   | null;
 
+const VALID_VIEWS = new Set([
+  'home',
+  'about',
+  'home-delivery',
+  'products',
+  'stores',
+  'company-details',
+  'contact',
+]);
+
+const VIEW_TITLES: Record<string, string> = {
+  home: 'Zaro Pharmcy | Generic Medicines in Amalapuram & Vizag',
+  about: 'About Us – Zaro Pharmcy',
+  'home-delivery': 'Home Delivery – Zaro Pharmcy',
+  products: 'Our Products – Zaro Pharmcy',
+  stores: 'Our Stores – Zaro Pharmcy',
+  'company-details': 'Company Details & Licences – Zaro Pharmcy',
+  contact: "Let's Talk – Zaro Pharmcy",
+};
+
+function getInitialView(): string {
+  const hash = window.location.hash.replace(/^#/, '');
+  return VALID_VIEWS.has(hash) ? hash : 'home';
+}
+
 export default function App() {
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState<string>(getInitialView);
   const [modal, setModal] = useState<ActiveModal>(null);
 
+  useEffect(() => {
+    document.title = VIEW_TITLES[activeSection] ?? VIEW_TITLES.home;
+  }, [activeSection]);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, '');
+      const next = VALID_VIEWS.has(hash) ? hash : 'home';
+      setActiveSection(next);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
+
   const handleNavigate = (id: string) => {
-    setActiveSection(id);
+    const target = VALID_VIEWS.has(id) ? id : 'home';
+    setActiveSection(target);
+    const nextHash = `#${target}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -171,15 +220,17 @@ export default function App() {
       <DetailModal
         open
         onClose={() => setModal(null)}
-        kicker="Zaro Pharmacy"
+        kicker="Zaro Pharmcy"
         meta={doc.updated}
         title={doc.title}
       >
-        <div className="space-y-6">
+        <div className="space-y-3.5">
           {doc.sections.map((section) => (
             <div key={section.heading}>
-              <h4 className="text-base font-bold text-[#15334A]">{section.heading}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-[#466278]">{section.body}</p>
+              <h4 className="text-sm font-bold text-[#15334A] sm:text-base">{section.heading}</h4>
+              <p className="mt-1 text-[13px] leading-relaxed text-[#466278] sm:text-sm">
+                {section.body}
+              </p>
             </div>
           ))}
         </div>
@@ -198,7 +249,7 @@ export default function App() {
               <HeroCarousel onNavigate={handleNavigate} />
               <AboutSection />
               <WhyChooseSection />
-              <HomeDeliverySection />
+              <HomeDeliverySection onNavigate={handleNavigate} />
               <ProductsSection onSelectProduct={(data) => setModal({ type: 'product', data })} />
               <StoresSection />
               <CompanyDetailsSection />
@@ -213,14 +264,14 @@ export default function App() {
           )}
           {activeSection === 'home-delivery' && (
             <>
-              <HomeDeliverySection />
+              <HomeDeliverySection onNavigate={handleNavigate} />
               <StoresSection />
             </>
           )}
           {activeSection === 'products' && (
             <>
               <ProductsSection onSelectProduct={(data) => setModal({ type: 'product', data })} />
-              <HomeDeliverySection />
+              <HomeDeliverySection onNavigate={handleNavigate} />
             </>
           )}
           {activeSection === 'stores' && (

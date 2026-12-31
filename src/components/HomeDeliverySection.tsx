@@ -2,7 +2,11 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { HOME_DELIVERY_STEPS } from '../data/pharmacyData';
 
-const DELIVERY_RIDER_BG = '/src/assets/images/home_delivery_rider.jpg';
+const DELIVERY_RIDER_BG = '/src/assets/images/home_delivery_rider.webp';
+
+interface HomeDeliverySectionProps {
+  onNavigate?: (id: string) => void;
+}
 
 const STEP_META = [
   { label: 'Place Your Order', icon: 'map' as const },
@@ -108,22 +112,29 @@ function Delivery3DIcon({ type }: { type: 'map' | 'shield' | 'home' }) {
   );
 }
 
-export function HomeDeliverySection() {
+export function HomeDeliverySection({ onNavigate }: HomeDeliverySectionProps) {
   const reduce = useReducedMotion();
+
+  const handleOpenStores = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('stores');
+    }
+  };
 
   return (
     <section id="home-delivery" className="bg-white py-4 sm:py-5 lg:py-6">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="relative overflow-hidden rounded-[28px] border border-[#D4E8F2] bg-[#EAF7FC] shadow-[0_14px_40px_rgba(7,139,197,0.12)]">
-          {/* Background Layer: Rider shifted left into open center zone, cleanly clear of Card 01 */}
+          {/* Background Layer: Plain #EAF7FC on mobile for crisp readability; rider photo on desktop */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <img
               src={DELIVERY_RIDER_BG}
               alt=""
-              className="h-full w-full object-cover object-[75%_48%] lg:w-[56%] lg:object-[95%_48%]"
+              className="hidden h-full w-full object-cover object-[75%_48%] lg:block lg:w-[56%] lg:object-[95%_48%]"
             />
-            {/* Soft left readability gradient only behind the text */}
-            <div className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#EAF7FC] via-[#EAF7FC]/92 via-[32%] to-transparent lg:w-[38%] lg:via-[58%]" />
+            {/* Soft left readability gradient only behind the text on desktop */}
+            <div className="hidden lg:block lg:absolute lg:inset-y-0 lg:left-0 lg:w-[38%] lg:bg-gradient-to-r lg:from-[#EAF7FC] lg:via-[#EAF7FC]/92 lg:via-[58%] lg:to-transparent" />
 
             {/* Clean SVG Curved Frosted Panel on the right framing all 3 cards */}
             <svg
@@ -190,6 +201,7 @@ export function HomeDeliverySection() {
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <a
                   href="#stores"
+                  onClick={handleOpenStores}
                   className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0A98D6] to-[#078BC5] px-5 py-2 text-xs font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(7,139,197,0.32)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(7,139,197,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5] sm:text-[13px]"
                 >
                   Call or WhatsApp Now
@@ -197,9 +209,21 @@ export function HomeDeliverySection() {
                 </a>
               </div>
 
-              <p className="mt-3 text-[11px] text-[#466278]/90">
-                *Minimum order value applies. Terms and conditions apply.
-              </p>
+              {/* Clear 3-Row Delivery Terms Table (Amount, Charge, Time) */}
+              <div className="mt-4 w-full max-w-md overflow-hidden rounded-xl border border-[#D4E8F2] bg-white/95 text-xs shadow-sm">
+                <div className="flex items-center justify-between border-b border-[#EAF7FC] px-3.5 py-2">
+                  <span className="font-semibold text-[#466278]">Minimum order</span>
+                  <span className="font-bold text-[#15334A]">₹300</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-[#EAF7FC] px-3.5 py-2">
+                  <span className="font-semibold text-[#466278]">Delivery charge</span>
+                  <span className="font-bold text-[#15334A]">Free ≤5 km · ₹30–₹50 beyond</span>
+                </div>
+                <div className="flex items-center justify-between px-3.5 py-2">
+                  <span className="font-semibold text-[#466278]">Delivery time</span>
+                  <span className="font-bold text-[#15334A]">2–4 hrs local · 1–2 days AP</span>
+                </div>
+              </div>
             </motion.div>
 
             {/* Center Spacer (keeps the scooter rider completely visible & unobstructed!) */}

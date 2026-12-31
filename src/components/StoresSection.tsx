@@ -16,7 +16,7 @@ export function StoresSection() {
   return (
     <section
       id="stores"
-      className="border-t border-[#D4E8F2] bg-gradient-to-b from-[#EAF7FC]/65 via-[#F4FAFD] to-[#EAF7FC]/45 py-4 sm:py-5 lg:py-6"
+      className="scroll-mt-24 border-t border-[#D4E8F2] bg-gradient-to-b from-[#EAF7FC]/65 via-[#F4FAFD] to-[#EAF7FC]/45 py-4 sm:py-5 lg:py-6"
     >
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -91,61 +91,69 @@ export function StoresSection() {
                   </div>
                 </div>
 
-                {/* Dual-Action Footer */}
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#EAF7FC] pt-3.5">
+                {/* Suggested Layout: Full-width WhatsApp button on top, Call + Directions below */}
+                <div className="mt-4 space-y-2 border-t border-[#EAF7FC] pt-3.5">
                   <a
-                    href={`tel:+91${store.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#D4E8F2] bg-white px-3 py-2 text-xs font-bold text-[#15334A] transition-colors hover:border-[#078BC5] hover:bg-[#EAF7FC]/50 hover:text-[#078BC5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5]"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-[#078BC5]" aria-hidden="true" />
-                    Call Store
-                  </a>
-                  <a
-                    href={store.mapUrl}
+                    href={`https://wa.me/91${store.phone.replace(/\s+/g, '')}?text=${encodeURIComponent(`Hello Zaro Pharmcy (${store.name}), I would like to inquire about medicines.`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0A98D6] to-[#078BC5] px-3 py-2 text-xs font-bold text-white shadow-[0_4px_12px_rgba(7,139,197,0.25)] transition-all hover:shadow-[0_6px_18px_rgba(7,139,197,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5]"
+                    className="inline-flex min-h-[40px] w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#15803D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A]"
                   >
-                    <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-                    Directions
-                    <ExternalLink className="h-3 w-3 opacity-85" aria-hidden="true" />
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+                    </svg>
+                    WhatsApp store
                   </a>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={`tel:+91${store.phone.replace(/\s+/g, '')}`}
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#D4E8F2] bg-white px-3 py-2 text-xs font-bold text-[#15334A] transition-colors hover:border-[#078BC5] hover:bg-[#EAF7FC]/50 hover:text-[#078BC5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5]"
+                    >
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-[#078BC5]" aria-hidden="true" />
+                      Call
+                    </a>
+                    <a
+                      href={store.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0A98D6] to-[#078BC5] px-3 py-2 text-xs font-bold text-white shadow-[0_4px_12px_rgba(7,139,197,0.25)] transition-all hover:shadow-[0_6px_18px_rgba(7,139,197,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5]"
+                    >
+                      <Navigation className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      Directions
+                      <ExternalLink className="h-3 w-3 shrink-0 opacity-85" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* Premium Closing Message Banner */}
-        <div className="relative mt-6 flex flex-col items-start justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-r from-[#15334A] via-[#123D5A] to-[#078BC5] p-5 text-white shadow-[0_14px_34px_rgba(21,51,74,0.18)] sm:p-6 lg:flex-row lg:items-center">
-          <div className="relative z-10">
+        {/* Premium Closing Message Banner with 6 Store Picker Pills */}
+        <div className="relative mt-6 flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#15334A] via-[#123D5A] to-[#078BC5] p-5 text-white shadow-[0_14px_34px_rgba(21,51,74,0.18)] sm:p-6 lg:flex-row lg:items-center">
+          <div className="relative z-10 max-w-xl">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#BAE6FD]">
               Visit Us Today
             </span>
             <h3 className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
               Bring your prescription. Ask us about generics.
             </h3>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#EAF7FC]/90">
-              Visit your nearest Zaro Pharmcy store, or call or WhatsApp us, and our team will show you the generic options available for your prescription.
+            <p className="mt-1 text-sm leading-relaxed text-[#EAF7FC]/90">
+              Choose your store to call or WhatsApp, and our team will show you the generic options available for your prescription.
             </p>
           </div>
-          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="tel:+919618134566"
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#15334A] whitespace-nowrap shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#EAF7FC]"
-            >
-              <Phone className="h-3.5 w-3.5 text-[#078BC5]" aria-hidden="true" />
-              Call or WhatsApp your nearest store
-            </a>
-            <a
-              href={STORES[0].mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-2.5 text-xs font-bold text-white whitespace-nowrap backdrop-blur-sm transition-all hover:bg-white hover:text-[#15334A]"
-            >
-              <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
-              Get directions
-            </a>
+          <div className="relative z-10 grid w-full grid-cols-2 gap-2 sm:grid-cols-3 lg:w-auto lg:min-w-[440px]">
+            {STORES.map((store) => (
+              <a
+                key={store.id}
+                href={`https://wa.me/91${store.phone.replace(/\s+/g, '')}?text=${encodeURIComponent(`Hello Zaro Pharmcy (${store.name}), I would like to ask about generic options for my prescription.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[38px] items-center justify-center rounded-full bg-white px-3.5 py-1.5 text-center text-xs font-bold text-[#15334A] whitespace-nowrap shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#EAF7FC] hover:text-[#078BC5]"
+              >
+                {store.name.replace('Visakhapatnam – ', '')}
+              </a>
+            ))}
           </div>
         </div>
       </div>

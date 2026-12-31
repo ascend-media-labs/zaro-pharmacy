@@ -8,7 +8,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Send,
   Users,
 } from 'lucide-react';
 import { COMPANY_INFO, STORES } from '../data/pharmacyData';
@@ -18,6 +17,7 @@ interface FormState {
   fullName: string;
   email: string;
   phone: string;
+  storeId: string;
   subject: string;
   message: string;
 }
@@ -26,6 +26,7 @@ interface FormErrors {
   fullName?: string;
   email?: string;
   phone?: string;
+  storeId?: string;
   subject?: string;
   message?: string;
 }
@@ -34,6 +35,7 @@ const INITIAL_FORM: FormState = {
   fullName: '',
   email: '',
   phone: '',
+  storeId: '',
   subject: '',
   message: '',
 };
@@ -74,6 +76,9 @@ export function ContactSection() {
         }
         return undefined;
       }
+      case 'storeId':
+        if (!trimmed) return 'Please choose your nearest store.';
+        return undefined;
       case 'subject':
         if (!trimmed) return 'Please select or enter a subject.';
         if (trimmed.length < 3) return 'Subject must be at least 3 characters.';
@@ -110,12 +115,22 @@ export function ContactSection() {
     setErrors((prev) => ({ ...prev, [field]: err }));
   };
 
+  const getSelectedStore = () =>
+    STORES.find((s) => s.id === form.storeId) ?? STORES[0];
+
+  const buildInquiryText = (values: FormState) => {
+    const store = STORES.find((s) => s.id === values.storeId);
+    const storeLine = store ? `\nStore: ${store.name}` : '';
+    return `Hello Zaro Pharmcy,${storeLine}\nName: ${values.fullName.trim()}\nPhone: ${values.phone.trim()}\nEmail: ${values.email.trim()}\nSubject: ${values.subject.trim()}\nMessage: ${values.message.trim()}`;
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const allTouched: Partial<Record<keyof FormState, boolean>> = {
       fullName: true,
       email: true,
       phone: true,
+      storeId: true,
       subject: true,
       message: true,
     };
@@ -127,6 +142,40 @@ export function ContactSection() {
       setValidated(false);
       return;
     }
+
+    const store = getSelectedStore();
+    const whatsappNumber = store.phone.replace(/\s+/g, '');
+    const whatsappUrl = `https://wa.me/91${whatsappNumber}?text=${encodeURIComponent(buildInquiryText(form))}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    setErrors({});
+    setTouched({});
+    setValidated(true);
+    setForm(INITIAL_FORM);
+  };
+
+  const handleSendEmail = () => {
+    const allTouched: Partial<Record<keyof FormState, boolean>> = {
+      fullName: true,
+      email: true,
+      phone: true,
+      storeId: true,
+      subject: true,
+      message: true,
+    };
+    setTouched(allTouched);
+
+    const nextErrors = validateAll(form);
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setValidated(false);
+      return;
+    }
+
+    const store = getSelectedStore();
+    const targetEmail = store.email ?? COMPANY_INFO.email;
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(`[Zaro Pharmcy – ${store.name}] ${form.subject.trim()}`)}&body=${encodeURIComponent(buildInquiryText(form))}`;
+    window.location.href = mailtoUrl;
 
     setErrors({});
     setTouched({});
@@ -275,6 +324,39 @@ export function ContactSection() {
                   </div>
                 </div>
 
+                {/* Store Selector */}
+                <div>
+                  <label
+                    htmlFor="storeId"
+                    className="mb-1 block text-xs font-bold text-[#15334A]"
+                  >
+                    Your Store <span className="text-[#078BC5]">*</span>
+                  </label>
+                  <select
+                    id="storeId"
+                    value={form.storeId}
+                    onChange={(e) => handleChange('storeId', e.target.value)}
+                    onBlur={() => handleBlur('storeId')}
+                    aria-invalid={Boolean(errors.storeId)}
+                    className={`w-full rounded-xl border bg-[#EAF7FC]/25 px-3.5 py-2.5 text-sm text-[#15334A] transition-colors focus:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5] ${
+                      errors.storeId ? 'border-red-500 bg-red-50/40' : 'border-[#D4E8F2]'
+                    }`}
+                  >
+                    <option value="">Choose a store...</option>
+                    {STORES.map((store) => (
+                      <option key={store.id} value={store.id}>
+                        {store.name} ({store.phone})
+                      </option>
+                    ))}
+                  </select>
+                  {errors.storeId && (
+                    <p className="mt-1 flex items-center gap-1 text-xs font-medium text-red-600">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      {errors.storeId}
+                    </p>
+                  )}
+                </div>
+
                 {/* Quick Subject Chips */}
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] font-semibold text-[#466278]">Quick topics:</span>
@@ -326,17 +408,24 @@ export function ContactSection() {
               </div>
 
               <div className="space-y-3 border-t border-[#EAF7FC] pt-3.5">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0A98D6] to-[#078BC5] px-6 py-2.5 text-xs font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(7,139,197,0.3)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(7,139,197,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5] focus-visible:ring-offset-2 sm:text-sm"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(37,211,102,0.3)] transition-all hover:-translate-y-0.5 hover:bg-[#1EB958] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 sm:text-sm"
                   >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    Send Message
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+                      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z" />
+                    </svg>
+                    Send via WhatsApp
                   </button>
-                  <p className="text-[11px] leading-relaxed text-[#466278] sm:max-w-[260px] sm:text-right">
-                    Inputs are validated locally. For urgent orders, call your nearest store directly.
-                  </p>
+                  <button
+                    type="button"
+                    onClick={handleSendEmail}
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0A98D6] to-[#078BC5] px-5 py-2.5 text-xs font-bold text-white whitespace-nowrap shadow-[0_6px_18px_rgba(7,139,197,0.3)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(7,139,197,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#078BC5] focus-visible:ring-offset-2 sm:text-sm"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    Send via Email
+                  </button>
                 </div>
 
                 {validated && (
@@ -346,9 +435,9 @@ export function ContactSection() {
                   >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#078BC5]" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-[#078BC5]">Inquiry validated successfully!</p>
+                      <p className="font-bold text-[#078BC5]">Inquiry ready to send!</p>
                       <p className="mt-0.5 leading-relaxed text-[#466278]">
-                        Thank you for reaching out. For immediate prescription checks or home delivery, please call or WhatsApp your nearest store directly.
+                        Your inquiry details have been opened in WhatsApp / your email app ({COMPANY_INFO.email}).
                       </p>
                     </div>
                   </div>

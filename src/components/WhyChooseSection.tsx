@@ -1,7 +1,7 @@
-import { WHY_CHOOSE_ITEMS, type WhyChooseItem } from '../data/pharmacyData';
+import { DELIVERY_TERMS, WHY_CHOOSE_ITEMS, type WhyChooseItem } from '../data/pharmacyData';
 import { SectionHeading } from './SectionHeading';
 
-const CAPSULES_BG = '/src/assets/images/navbar_capsules_bg_1798606665642.jpg';
+const CAPSULES_BG = '/src/assets/images/navbar_capsules_bg_1798606665642.webp';
 
 /**
  * Shared 3D light-blue circular pedestal base matching the reference card aesthetic.
@@ -395,7 +395,7 @@ export function WhyChooseSection() {
           </div>
 
           <p className="relative z-10 mt-4 text-left text-[11px] text-[#466278]">
-            *Minimum order value applies. Terms and conditions apply.
+            {DELIVERY_TERMS.summary}
           </p>
         </div>
       </div>

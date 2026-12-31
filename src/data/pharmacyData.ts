@@ -90,7 +90,7 @@ export interface LegalDocument {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'zaro-storefront',
-    image: '/src/assets/images/hero_zaro_storefront.jpg',
+    image: '/src/assets/images/hero_zaro_storefront.webp',
     alt: 'Zaro Pharmcy retail generic pharmacy storefront in Andhra Pradesh',
     kicker: 'Retail Generic Pharmacy Chain · Andhra Pradesh',
     headline: 'Quality medicines. Honest prices. Close to home.',
@@ -100,7 +100,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'modern-pharmacy',
-    image: '/src/assets/images/hero_pharmacy_interior_1798605637460.jpg',
+    image: '/src/assets/images/hero_pharmacy_interior_1798605637460.webp',
     alt: 'Bright modern Zaro Pharmcy interior with organized healthcare shelves and customer service counter',
     kicker: 'Retail Generic Pharmacy Chain · Andhra Pradesh',
     headline: 'Quality medicines. Honest prices. Close to home.',
@@ -110,7 +110,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'pharmacist-support',
-    image: '/src/assets/images/hero_pharmacist_consultation_1798605637661.jpg',
+    image: '/src/assets/images/hero_pharmacist_consultation_1798605637661.webp',
     alt: 'Professional pharmacist having an attentive conversation with a customer across a clean pharmacy counter',
     kicker: 'Customer-Focused Guidance · Six Neighbourhood Stores',
     headline: 'Quality medicines. Honest prices. Close to home.',
@@ -120,7 +120,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'wellness-essentials',
-    image: '/src/assets/images/hero_wellness_essentials_1798605637187.jpg',
+    image: '/src/assets/images/hero_wellness_essentials_1798605637187.webp',
     alt: 'Neatly organized white and soft-blue pharmacy shelves displaying wellness essentials and daily healthcare supplies',
     kicker: 'Healthcare & Wellness Essentials',
     headline: 'Everyday Care, Organized.',
@@ -131,19 +131,19 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export const ABOUT_IMAGE = {
-  src: '/src/assets/images/about_pharmacy_team_1798605637780.jpg',
+  src: '/src/assets/images/about_pharmacy_team_1798605637780.webp',
   alt: 'Pharmacist speaking attentively with a visitor inside a bright consultation room',
 };
 
 export const SPEAKING_IMAGE = {
-  src: '/src/assets/images/speaking_health_awareness_1798605637580.jpg',
+  src: '/src/assets/images/speaking_health_awareness_1798605637580.webp',
   alt: 'Healthcare educator presenting a community health awareness session in a bright modern room',
 };
 
 export const ABOUT_PILLARS = [
   {
     title: 'Who We Are',
-    body: 'Zaro Pharmacy is a community-oriented healthcare destination focused on clear communication, approachable service, and organized access to everyday pharmacy categories.',
+    body: 'Zaro Pharmcy is a community-oriented healthcare destination focused on clear communication, approachable service, and organized access to everyday pharmacy categories.',
   },
   {
     title: 'Our Mission',
@@ -242,7 +242,7 @@ export const ADVISORY_ITEMS: AdvisoryItem[] = [
     summary:
       'Responsive customer assistance for general inquiries about store hours, product categories, and finding the right educational resources.',
     details: [
-      'Reach out using our inquiry form for general questions about Zaro Pharmacy categories and awareness topics.',
+      'Reach out using our inquiry form for general questions about Zaro Pharmcy categories and awareness topics.',
       'Prepare a brief list of non-urgent questions ahead of your visit to make the most of your conversation at the counter.',
       'For urgent medical emergencies, contact your local emergency services or nearest hospital immediately.',
     ],
@@ -350,7 +350,7 @@ export const EDITORIAL_ARTICLES: ArticleItem[] = [
     category: 'Preventive Healthcare',
     readTime: '4 min read',
     featured: true,
-    image: '/src/assets/images/editorial_preventive_care_1798605636594.jpg',
+    image: '/src/assets/images/editorial_preventive_care_1798605636594.webp',
     imageAlt:
       'Glass water carafe, amber vitamin bottle, folded bandage, digital thermometer, and herbal tea on white and pale blue linen',
     excerpt:
@@ -665,42 +665,54 @@ export const HOME_DELIVERY_STEPS: { step: string; title: string }[] = [
   },
 ];
 
+export const DELIVERY_TERMS = {
+  minimumOrder: '₹300 minimum order value',
+  deliveryCharge: 'Free within 5 km of the store; nominal ₹30–₹50 charge beyond 5 km',
+  deliveryTime: '2–4 hours locally (same day) · 1–2 business days across Andhra Pradesh',
+  summary:
+    '*Minimum order ₹300 · Free local delivery within 5 km (₹30–₹50 beyond) · Delivered in 2–4 hrs locally or 1–2 days across AP.',
+};
+
 export const LEGAL_DOCUMENTS: Record<'privacy' | 'terms', LegalDocument> = {
   privacy: {
     id: 'privacy',
     title: 'Privacy Policy',
-    updated: 'Static Informational Notice',
+    updated: 'Zaro Pharmcy LLP · Effective 2026',
     sections: [
       {
-        heading: 'No Data Storage or Transmission',
-        body: 'This Zaro Pharmacy website operates as a purely static frontend informational presentation. It does not use a backend server, database, analytics tracker, or user account system.',
+        heading: 'Information You Share With Us',
+        body: 'When you contact a Zaro Pharmcy store by phone, WhatsApp, email (zaropharmcy@gmail.com), or through our inquiry form, we only use your name, phone number, delivery address, and prescription details to verify medicine availability, confirm pricing, and arrange store pickup or home delivery.',
       },
       {
-        heading: 'Contact Form Inputs',
-        body: 'Entries typed into the "Let\'s Talk" form are validated strictly within your browser to demonstrate form functionality. Messages are not transmitted, emailed, or stored anywhere.',
+        heading: 'Prescription & Health Confidentiality',
+        body: 'Prescriptions shared via WhatsApp or in person at our stores are reviewed solely by qualified store staff for dispensing compliance under Form 20 and Form 21 retail drug licences. We do not sell, rent, or share customer contact or health details with third-party marketers.',
       },
       {
-        heading: 'Sensitive Health Information',
-        body: 'Please do not enter personal medical histories, prescriptions, identification numbers, or confidential health details into web forms.',
+        heading: 'Website Browsing & Inquiries',
+        body: 'This website does not run third-party advertising trackers or store user accounts. Inquiries submitted through the "Let\'s Talk" form are sent directly by you via WhatsApp or email to our team.',
       },
     ],
   },
   terms: {
     id: 'terms',
     title: 'Terms & Conditions',
-    updated: 'Static Informational Notice',
+    updated: 'Zaro Pharmcy LLP',
     sections: [
       {
-        heading: 'Educational Content Only',
-        body: 'All content presented under Advisory, Speaking, The Edit, and Product Categories is provided for general educational and brand informational purposes only. It is not medical advice, clinical diagnosis, or a treatment recommendation.',
+        heading: 'Orders',
+        body: 'Orders are taken by phone or WhatsApp and handled by the store you contact.',
       },
       {
-        heading: 'Prescription-Only Distinction',
-        body: 'Prescription medicines require valid authorization from a licensed medical practitioner. This website does not sell medicines, display live pricing or inventory, or process prescriptions online.',
+        heading: 'Prescriptions',
+        body: 'Prescription medicines are supplied only against a valid prescription.',
       },
       {
-        heading: 'Consult Qualified Professionals',
-        body: 'Always consult a qualified physician or licensed pharmacist regarding personal health questions, symptoms, or medication decisions. For emergencies, contact local emergency services immediately.',
+        heading: 'Delivery',
+        body: 'Minimum order: ₹300 · Charge: Free within 5 km (₹30–₹50 beyond 5 km) · Time: 2–4 hrs locally (same day), 1–2 days across Andhra Pradesh.',
+      },
+      {
+        heading: 'Returns and complaints',
+        body: 'For returns, exchanges, or complaints, contact the store you ordered from, email zaropharmcy@gmail.com, or call B. Sriramulu (Ramesh) at 9885 337 337.',
       },
     ],
   },

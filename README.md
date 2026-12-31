@@ -1,6 +1,6 @@
-# Zaro Pharmacy
+# Zaro Pharmcy
 
-**Zaro Pharmacy – Your Health Partner.**
+**Zaro Pharmcy – Your Health Partner.**
 
 A modern healthcare pharmacy web application offering general medication awareness, advisory information, wellness education, and pharmacy product categories.
 
